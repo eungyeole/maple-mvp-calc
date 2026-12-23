@@ -529,7 +529,7 @@
   }
   .custom-delete-btn {
     margin-left: auto;
-    background: var(--card);
+    flex: 0 0 auto;
   }
   .custom-add-btn {
     appearance: none;
