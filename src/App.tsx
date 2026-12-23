@@ -97,6 +97,7 @@ export default function App() {
     perfMet,
     creditClaimed,
     includeCreditRecovery,
+    heldCredit: num(form.heldCredit),
     creditItems,
   });
 

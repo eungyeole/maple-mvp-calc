@@ -80,6 +80,7 @@ export const DEFAULTS: Record<keyof FormState, string> = {
   recMode: "items",
   recoveryRate: "75",
   includeCreditRecovery: "true",
+  heldCredit: "0",
   state_hyun: "open",
   hyunPlan: "normal",
   used_hyun: "0",

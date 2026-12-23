@@ -21,6 +21,7 @@ export interface FormState {
   recMode: string;
   recoveryRate: string;
   includeCreditRecovery: string;
+  heldCredit: string;
   state_hyun: string;
   hyunPlan: string;
   used_hyun: string;

@@ -56,6 +56,7 @@ export interface CalcArgs {
   perfMet: boolean;
   creditClaimed: boolean;
   includeCreditRecovery: boolean;
+  heldCredit: number;
   creditItems: CreditItem[];
 }
 
@@ -265,6 +266,7 @@ export function computeDerived(args: CalcArgs): Derived {
     perfMet,
     creditClaimed,
     includeCreditRecovery,
+    heldCredit,
     creditItems,
   } = args;
 
@@ -388,9 +390,10 @@ export function computeDerived(args: CalcArgs): Derived {
     recoveryVal = spendTarget * calcRecRate;
   }
 
-  // Maple Credit 5% + Hyundai Card bonus -> optimal credit shop spending
+  // Maple Credit 5% + Hyundai Card bonus + existing held points -> optimal credit shop spending
   const purchaseCreditPts = Math.round(spendTarget * 0.05);
-  const totalCreditPts = purchaseCreditPts + cardBonusCredit;
+  const heldCreditPts = Math.max(0, Math.round(heldCredit));
+  const totalCreditPts = purchaseCreditPts + cardBonusCredit + heldCreditPts;
   const creditOpt = optimizeCreditSpend(totalCreditPts, creditItems);
   const cQty = creditOpt.totalQty;
   const spentCreditPts = creditOpt.spentPoints;
@@ -575,7 +578,10 @@ export function computeDerived(args: CalcArgs): Derived {
     routeMeta,
     routeRows,
 
-    creditEstTag: "예상 " + comma(totalCreditPts) + "P",
+    creditEstTag:
+      heldCreditPts > 0
+        ? "총 " + comma(totalCreditPts) + "P"
+        : "예상 " + comma(totalCreditPts) + "P",
     creditTotalPtsText: comma(totalCreditPts) + "P",
     creditMesoEokText: cNetEok.toFixed(2),
     creditWonText: won(cRawWon),

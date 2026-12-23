@@ -423,6 +423,23 @@ export function RecoveryTab({
             </label>
           </div>
           <div id="creditItemWrap" className={includeCreditRecovery ? "" : "hidden"}>
+            <div className="credit-held-row">
+              <label htmlFor="heldCredit">보유 크레딧</label>
+              <div className="input-wrap">
+                <input
+                  id="heldCredit"
+                  type="number"
+                  inputMode="numeric"
+                  min="0"
+                  step="1000"
+                  placeholder="0"
+                  className="in-card"
+                  value={form.heldCredit}
+                  onChange={(e) => setField("heldCredit", e.target.value)}
+                />
+                <span className="suffix">P</span>
+              </div>
+            </div>
             <div className="credit-table" id="creditItemsTable">
               <div className="credit-row credit-row-head" aria-hidden="true">
                 <span>아이템</span>
