@@ -432,7 +432,7 @@ export function RecoveryTab({
                 const priceId = `creditPrice${idx}`;
                 return (
                   <div
-                    key={`${item.name}-${idx}`}
+                    key={`credit-${idx}`}
                     className={`credit-row credit-item-row${item.enabled ? "" : " off"}${picked > 0 ? " picked" : ""}`}
                     data-credit-name={item.name}
                   >
