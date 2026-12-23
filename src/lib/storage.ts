@@ -136,7 +136,7 @@ export function loadCreditItems(): CreditItem[] {
     if (!raw) return migrateLegacyCreditItems();
     const arr = JSON.parse(raw);
     if (!Array.isArray(arr)) return migrateLegacyCreditItems();
-    return arr.map((x, i) => {
+    const saved = arr.map((x, i) => {
       const name = String(x?.name ?? (CREDIT_PRESETS[i]?.name ?? "크레딧 아이템"));
       const isPreset = CREDIT_PRESETS.some((p) => p.name === name);
       return {
@@ -147,6 +147,21 @@ export function loadCreditItems(): CreditItem[] {
         custom: typeof x?.custom === "boolean" ? x.custom : !isPreset,
       };
     });
+    // Presets are fixed and always kept in their hardcoded order; custom items follow.
+    const presets = CREDIT_PRESETS.map((p) => {
+      const found = saved.find((it) => it.name === p.name && !it.custom);
+      return (
+        found ?? {
+          name: p.name,
+          cost: String(p.cost),
+          priceEok: "0",
+          enabled: false,
+          custom: false,
+        }
+      );
+    });
+    const custom = saved.filter((it) => it.custom || !CREDIT_PRESETS.some((p) => p.name === it.name));
+    return [...presets, ...custom.map((it) => ({ ...it, custom: true }))];
   } catch {
     return migrateLegacyCreditItems();
   }

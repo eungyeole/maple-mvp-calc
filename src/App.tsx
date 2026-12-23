@@ -290,6 +290,7 @@ export default function App() {
   };
 
   const handleDeleteCreditItem = (idx: number) => {
+    if (!creditItems[idx]?.custom) return;
     const next = creditItems.filter((_, i) => i !== idx);
     setCreditItems(next);
     saveCreditItems(next);

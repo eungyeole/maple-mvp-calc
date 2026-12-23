@@ -501,14 +501,18 @@ export function RecoveryTab({
                       {picked > 0 ? (
                         <span className="credit-pick-badge">최적 {picked}개</span>
                       ) : null}
-                      <button
-                        type="button"
-                        className="del-btn credit-delete-btn"
-                        onClick={() => onDeleteCreditItem(idx)}
-                        aria-label={`${displayName} 삭제`}
-                      >
-                        삭제
-                      </button>
+                      {item.custom ? (
+                        <button
+                          type="button"
+                          className="del-btn credit-delete-btn"
+                          onClick={() => onDeleteCreditItem(idx)}
+                          aria-label={`${displayName} 삭제`}
+                        >
+                          삭제
+                        </button>
+                      ) : picked <= 0 ? (
+                        <span className="credit-pick-none">–</span>
+                      ) : null}
                     </div>
                   </div>
                 );
