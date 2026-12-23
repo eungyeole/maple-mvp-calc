@@ -1,7 +1,6 @@
 export function ItemVisual({ name, small = false }: { name: string; small?: boolean }) {
   const s = String(name || "");
   const cls = small ? "item-icon-sm" : "item-icon";
-  const bCls = small ? "item-badge-sm" : "item-badge";
 
   const img = (src: string) => <img className={cls} src={src} alt="" />;
 
@@ -17,5 +16,5 @@ export function ItemVisual({ name, small = false }: { name: string; small?: bool
   if (s.includes("로얄")) return img("img/royal_style.png");
   if (s.includes("가위") || s.includes("플카가") || s.includes("카르마")) return img("img/psok.png");
   if (s.includes("서큘")) return img("img/circulator.png");
-  return <span className={bCls}>템</span>;
+  return null;
 }

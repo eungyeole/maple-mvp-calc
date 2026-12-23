@@ -1,5 +1,6 @@
 import { CREDIT_PRESETS, DEFAULTS, DEFAULT_ITEMS, PREFIX } from "./constants";
 import { num } from "./format";
+import { normalizeEnabledWeights } from "./mix";
 import type { CreditItem, FormState, Item, PersistValue } from "../types";
 
 export function getStored(key: string): string {
@@ -63,12 +64,12 @@ function defaultItems(): Item[] {
 export function loadItems(): Item[] {
   try {
     const raw = localStorage.getItem(PREFIX + "items_json");
-    if (!raw) return defaultItems();
+    if (!raw) return normalizeEnabledWeights(defaultItems());
     const arr = JSON.parse(raw);
-    if (!Array.isArray(arr) || arr.length === 0) return defaultItems();
-    return arr.map((x: Partial<Item>) => normalizeItem(x));
+    if (!Array.isArray(arr) || arr.length === 0) return normalizeEnabledWeights(defaultItems());
+    return normalizeEnabledWeights(arr.map((x: Partial<Item>) => normalizeItem(x)));
   } catch {
-    return defaultItems();
+    return normalizeEnabledWeights(defaultItems());
   }
 }
 

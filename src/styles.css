@@ -1185,34 +1185,6 @@
     font-size: 12.5px;
     font-weight: 700;
   }
-  .item-badge {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    background: var(--card);
-    color: var(--quiet);
-    font-size: 11px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    letter-spacing: -0.02em;
-  }
-  .item-badge-sm {
-    min-width: 22px;
-    height: 22px;
-    padding: 0 5px;
-    border-radius: 6px;
-    background: var(--fill);
-    color: var(--quiet);
-    font-size: 10px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
   .item-icon {
     width: 34px;
     height: 34px;

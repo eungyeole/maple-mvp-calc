@@ -249,7 +249,7 @@ export function RecoveryTab({
                       type="range"
                       min="0"
                       max="100"
-                      step="5"
+                      step="1"
                       data-idx={idx}
                       data-f="weight"
                       value={String(item.weight)}

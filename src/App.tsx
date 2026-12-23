@@ -12,6 +12,7 @@ import {
 } from "./lib/calc";
 import { CAP, HYUN_PLANS } from "./lib/constants";
 import { num } from "./lib/format";
+import { normalizeEnabledWeights, redistributeItemWeight } from "./lib/mix";
 import { loadCreditItems, loadFormState, loadItems, saveCreditItems, saveItems, setStored } from "./lib/storage";
 import type { CreditItem, FormKey, FormState, HyunPlan, Item, RouteId, Tab } from "./types";
 
@@ -192,7 +193,7 @@ export default function App() {
         weight: 50,
       },
     ];
-    commitItems(next);
+    commitItems(normalizeEnabledWeights(next));
     setPickerOpen(false);
   };
 
@@ -208,7 +209,7 @@ export default function App() {
         weight: 50,
       },
     ];
-    commitItems(next);
+    commitItems(normalizeEnabledWeights(next));
     setPickerOpen(false);
   };
 
@@ -218,7 +219,7 @@ export default function App() {
       const weight = checked && num(it.weight) <= 0 ? 50 : it.weight;
       return { ...it, enabled: checked, weight };
     });
-    commitItems(next);
+    commitItems(normalizeEnabledWeights(next));
   };
 
   const handleItemChange = (
@@ -226,6 +227,10 @@ export default function App() {
     field: "name" | "cash" | "priceEok" | "weight",
     value: string,
   ) => {
+    if (field === "weight") {
+      commitItems(redistributeItemWeight(items, idx, num(value)));
+      return;
+    }
     const next = items.map((it, i) => (i === idx ? { ...it, [field]: value } : it));
     commitItems(next);
   };
@@ -233,12 +238,12 @@ export default function App() {
   const handleDeleteItem = (idx: number) => {
     if (items.length <= 1) return;
     const next = items.filter((_, i) => i !== idx);
-    commitItems(next);
+    commitItems(normalizeEnabledWeights(next));
   };
 
   const handleEqualMix = () => {
     const next = items.map((it) => (it.enabled ? { ...it, weight: 50 } : it));
-    commitItems(next);
+    commitItems(normalizeEnabledWeights(next));
   };
 
   const handleSortRec = () => {
