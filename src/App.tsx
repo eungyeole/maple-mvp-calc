@@ -269,6 +269,10 @@ export default function App() {
     field: "name" | "cost" | "priceEok",
     value: string,
   ) => {
+    const target = creditItems[idx];
+    if (!target) return;
+    // Preset items keep their fixed credit cost and name; only sale price is editable.
+    if (!target.custom && field !== "priceEok") return;
     const next = creditItems.map((it, i) => (i === idx ? { ...it, [field]: value } : it));
     setCreditItems(next);
     saveCreditItems(next);

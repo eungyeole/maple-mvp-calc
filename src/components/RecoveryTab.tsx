@@ -469,11 +469,13 @@ export function RecoveryTab({
                           inputMode="numeric"
                           min="1"
                           step="100"
-                          className="in-card"
+                          className={`in-card${item.custom ? "" : " fixed-input"}`}
                           aria-label={`${displayName} 크레딧 가격`}
+                          aria-readonly={!item.custom}
                           placeholder={preset ? String(preset.cost) : "가격"}
                           value={item.cost}
                           disabled={!item.enabled}
+                          readOnly={!item.custom}
                           onChange={(e) => onCreditItemChange(idx, "cost", e.target.value)}
                         />
                         <span className="suffix">P</span>
