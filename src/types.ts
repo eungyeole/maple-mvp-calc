@@ -8,6 +8,7 @@ export interface Item {
   priceEok: number | string;
   qty: number | string;
   enabled: boolean;
+  locked: boolean;
   weight: number | string;
 }
 

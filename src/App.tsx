@@ -190,6 +190,7 @@ export default function App() {
         qty: 1,
         priceEok: preset.priceEok,
         enabled: items.length === 0,
+        locked: false,
         weight: 50,
       },
     ];
@@ -206,6 +207,7 @@ export default function App() {
         qty: 1,
         priceEok: 0.5,
         enabled: items.length === 0,
+        locked: false,
         weight: 50,
       },
     ];
@@ -217,8 +219,13 @@ export default function App() {
     const next = items.map((it, i) => {
       if (i !== idx) return it;
       const weight = checked && num(it.weight) <= 0 ? 50 : it.weight;
-      return { ...it, enabled: checked, weight };
+      return { ...it, enabled: checked, locked: checked ? it.locked : false, weight };
     });
+    commitItems(normalizeEnabledWeights(next));
+  };
+
+  const handleToggleItemLock = (idx: number, locked: boolean) => {
+    const next = items.map((it, i) => (i === idx ? { ...it, locked } : it));
     commitItems(normalizeEnabledWeights(next));
   };
 
@@ -236,13 +243,14 @@ export default function App() {
   };
 
   const handleDeleteItem = (idx: number) => {
-    if (items.length <= 1) return;
     const next = items.filter((_, i) => i !== idx);
     commitItems(normalizeEnabledWeights(next));
   };
 
   const handleEqualMix = () => {
-    const next = items.map((it) => (it.enabled ? { ...it, weight: 50 } : it));
+    const next = items.map((it) =>
+      it.enabled ? { ...it, weight: 50, locked: false } : it,
+    );
     commitItems(normalizeEnabledWeights(next));
   };
 
@@ -282,7 +290,6 @@ export default function App() {
   };
 
   const handleDeleteCreditItem = (idx: number) => {
-    if (!creditItems[idx]?.custom) return;
     const next = creditItems.filter((_, i) => i !== idx);
     setCreditItems(next);
     saveCreditItems(next);
@@ -397,6 +404,7 @@ export default function App() {
           onAddCustom={handleAddCustom}
           onItemChange={handleItemChange}
           onToggleEnabled={handleToggleEnabled}
+          onToggleItemLock={handleToggleItemLock}
           onDeleteItem={handleDeleteItem}
           onEqualMix={handleEqualMix}
           onSortRec={handleSortRec}

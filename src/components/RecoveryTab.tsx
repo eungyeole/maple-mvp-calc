@@ -1,9 +1,100 @@
+import { useState } from "react";
 import type { CSSProperties } from "react";
 import type { Derived } from "../lib/calc";
 import { CREDIT_PRESETS, MVP_ITEM_PRESETS } from "../lib/constants";
-import { comma, won } from "../lib/format";
+import { comma, num, won } from "../lib/format";
 import type { CreditItem, FormKey, FormState, Item } from "../types";
 import { ItemVisual } from "./ItemVisual";
+
+function WeightInput({
+  value,
+  disabled,
+  locked,
+  label,
+  onCommit,
+  onToggleLock,
+}: {
+  value: number;
+  disabled: boolean;
+  locked: boolean;
+  label: string;
+  onCommit: (value: number) => void;
+  onToggleLock: () => void;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const commit = () => {
+    if (draft === null) return;
+    const parsed = draft.trim() === "" ? 0 : Number(draft);
+    setDraft(null);
+    if (Number.isFinite(parsed)) {
+      onCommit(Math.max(0, Math.min(100, Math.round(parsed))));
+    }
+  };
+
+  return (
+    <span className="mix-weight-edit">
+      <span className="mix-weight-label">비중</span>
+      <input
+        className="mix-weight-num"
+        type="number"
+        inputMode="numeric"
+        min="0"
+        max="100"
+        step="1"
+        value={draft !== null ? draft : String(value)}
+        disabled={disabled}
+        aria-label={`${label} 비중`}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={commit}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") e.currentTarget.blur();
+        }}
+      />
+      <span className="mix-weight-unit">%</span>
+      <button
+        type="button"
+        className={`weight-lock-btn${locked ? " on" : ""}`}
+        disabled={disabled}
+        onClick={onToggleLock}
+        aria-pressed={locked}
+        aria-label={locked ? `${label} 비중 고정 해제` : `${label} 비중 고정`}
+        title={locked ? "비중 고정 해제" : "비중 고정"}
+      >
+        {locked ? (
+          <svg
+            viewBox="0 0 24 24"
+            width="13"
+            height="13"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="4" y="11" width="16" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+        ) : (
+          <svg
+            viewBox="0 0 24 24"
+            width="13"
+            height="13"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="4" y="11" width="16" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 7.5-2" />
+          </svg>
+        )}
+      </button>
+    </span>
+  );
+}
 
 type ItemPreset = (typeof MVP_ITEM_PRESETS)[number];
 type ItemEditableField = "name" | "cash" | "priceEok" | "weight";
@@ -23,6 +114,7 @@ interface RecoveryTabProps {
   onAddCustom: () => void;
   onItemChange: (idx: number, field: ItemEditableField, value: string) => void;
   onToggleEnabled: (idx: number, checked: boolean) => void;
+  onToggleItemLock: (idx: number, locked: boolean) => void;
   onDeleteItem: (idx: number) => void;
   onEqualMix: () => void;
   onSortRec: () => void;
@@ -47,6 +139,7 @@ export function RecoveryTab({
   onAddCustom,
   onItemChange,
   onToggleEnabled,
+  onToggleItemLock,
   onDeleteItem,
   onEqualMix,
   onSortRec,
@@ -229,9 +322,14 @@ export function RecoveryTab({
                   </div>
                   <div className="mix-slider-row">
                     <div className="mix-slider-top">
-                      <span>
-                        비중 <strong className="mix-share-pill" data-share-label>{readout.shareText}</strong>
-                      </span>
+                      <WeightInput
+                        value={item.enabled ? num(item.weight) : 0}
+                        disabled={!item.enabled}
+                        locked={item.locked}
+                        label={item.name.trim() || "아이템"}
+                        onCommit={(v) => onItemChange(idx, "weight", String(v))}
+                        onToggleLock={() => onToggleItemLock(idx, !item.locked)}
+                      />
                       <span data-mix-meta>
                         {readout.meta.kind === "active" ? (
                           <>
@@ -252,7 +350,7 @@ export function RecoveryTab({
                       step="1"
                       data-idx={idx}
                       data-f="weight"
-                      value={String(item.weight)}
+                      value={item.enabled ? String(item.weight) : "0"}
                       disabled={!item.enabled}
                       style={{ "--pct": readout.weightPct } as CSSProperties}
                       onChange={(e) => onItemChange(idx, "weight", e.target.value)}
@@ -403,34 +501,14 @@ export function RecoveryTab({
                       {picked > 0 ? (
                         <span className="credit-pick-badge">최적 {picked}개</span>
                       ) : null}
-                      {item.custom ? (
-                        <button
-                          type="button"
-                          className="icon-btn icon-btn-danger credit-delete-btn"
-                          onClick={() => onDeleteCreditItem(idx)}
-                          aria-label={`${displayName} 삭제`}
-                          title="삭제"
-                        >
-                          <svg
-                            viewBox="0 0 24 24"
-                            width="14"
-                            height="14"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="M3 6h18" />
-                            <path d="M8 6V4h8v2" />
-                            <path d="M19 6l-1 14H6L5 6" />
-                            <path d="M10 11v6M14 11v6" />
-                          </svg>
-                        </button>
-                      ) : picked <= 0 ? (
-                        <span className="credit-pick-none">–</span>
-                      ) : null}
+                      <button
+                        type="button"
+                        className="del-btn credit-delete-btn"
+                        onClick={() => onDeleteCreditItem(idx)}
+                        aria-label={`${displayName} 삭제`}
+                      >
+                        삭제
+                      </button>
                     </div>
                   </div>
                 );
@@ -458,6 +536,8 @@ export function RecoveryTab({
                     </span>
                   ))}
                 </>
+              ) : creditItems.length === 0 ? (
+                "아이템을 추가해 주세요."
               ) : hasEnabledCreditItem ? (
                 "체크한 아이템의 판매가를 입력하면 최적 조합을 계산합니다."
               ) : (

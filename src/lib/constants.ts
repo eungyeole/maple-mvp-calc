@@ -42,8 +42,8 @@ export const HYUN_PLANS: Record<HyunPlan, HyunPlanInfo> = {
 export const MIX_COLORS = ["var(--key)", "var(--green)", "#64748B", "var(--amber)", "#94A3B8", "#475569", "#78716C"];
 
 export const DEFAULT_ITEMS: Item[] = [
-  { name: "플래티넘 카르마의 가위", cash: 5900, qty: 10, priceEok: 2.3, enabled: true, weight: 10 },
-  { name: "메이플 로얄 스타일", cash: 2200, qty: 10, priceEok: 0.85, enabled: true, weight: 10 },
+  { name: "플래티넘 카르마의 가위", cash: 5900, qty: 10, priceEok: 2.3, enabled: true, locked: false, weight: 10 },
+  { name: "메이플 로얄 스타일", cash: 2200, qty: 10, priceEok: 0.85, enabled: true, locked: false, weight: 10 },
 ];
 
 export const MVP_ITEM_PRESETS = [

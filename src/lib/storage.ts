@@ -53,6 +53,7 @@ export function normalizeItem(it: Partial<Item>): Item {
     priceEok,
     qty,
     enabled: hasEnabled ? (it.enabled as boolean) : true,
+    locked: typeof it.locked === "boolean" ? it.locked : false,
     weight: hasWeight ? Number(it.weight) : defaultW,
   };
 }
@@ -134,7 +135,7 @@ export function loadCreditItems(): CreditItem[] {
     const raw = localStorage.getItem(PREFIX + "credit_items_json");
     if (!raw) return migrateLegacyCreditItems();
     const arr = JSON.parse(raw);
-    if (!Array.isArray(arr) || arr.length === 0) return migrateLegacyCreditItems();
+    if (!Array.isArray(arr)) return migrateLegacyCreditItems();
     return arr.map((x, i) => {
       const name = String(x?.name ?? (CREDIT_PRESETS[i]?.name ?? "크레딧 아이템"));
       const isPreset = CREDIT_PRESETS.some((p) => p.name === name);
@@ -174,6 +175,7 @@ export function saveItems(arr: Item[]): void {
       priceEok: num(it.priceEok),
       qty: num(it.qty) || 1,
       enabled: !!it.enabled,
+      locked: !!it.locked,
       weight: num(it.weight),
     }));
     localStorage.setItem(PREFIX + "items_json", JSON.stringify(serialized));

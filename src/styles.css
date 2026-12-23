@@ -789,7 +789,7 @@
   }
   .credit-row {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(82px, 1fr) minmax(70px, 0.85fr) 88px;
+    grid-template-columns: minmax(0, 1.4fr) minmax(82px, 1fr) minmax(70px, 0.85fr) 96px;
     align-items: center;
     gap: 6px;
     min-width: 0;
@@ -1069,7 +1069,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 4px 8px;
     font-size: 11px;
     color: var(--quiet);
   }
@@ -1427,14 +1428,84 @@
   .credit-pick-cell .credit-pick-badge {
     flex: 0 0 auto;
   }
-  .icon-btn.credit-delete-btn {
-    width: 26px;
-    height: 26px;
-    border-radius: 7px;
-    background: var(--card);
+  .credit-pick-cell .credit-delete-btn {
+    flex: 0 0 auto;
+    padding: 4px 5px;
+    font-size: 11px;
   }
   .credit-add-btn {
     margin-top: 8px;
     min-height: 36px;
     font-size: 11.5px;
+  }
+
+  /* Per-item weight percentage input + lock */
+  .mix-weight-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--quiet);
+  }
+  .mix-weight-num {
+    appearance: textfield;
+    -moz-appearance: textfield;
+    width: 38px;
+    height: 24px;
+    padding: 0 2px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+  }
+  .mix-weight-num::-webkit-outer-spin-button,
+  .mix-weight-num::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .mix-weight-num:focus {
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  .mix-weight-num:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .mix-weight-unit {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .weight-lock-btn {
+    appearance: none;
+    border: 0;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--faint);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 120ms ease-out, color 120ms ease-out, transform 100ms ease-out;
+  }
+  .weight-lock-btn:hover {
+    background: var(--card);
+    color: var(--text);
+  }
+  .weight-lock-btn:active {
+    transform: scale(0.94);
+  }
+  .weight-lock-btn.on {
+    background: var(--amber-bg);
+    color: var(--amber);
+  }
+  .weight-lock-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
   }
