@@ -424,7 +424,10 @@ export function RecoveryTab({
           </div>
           <div id="creditItemWrap" className={includeCreditRecovery ? "" : "hidden"}>
             <div className="credit-held-row">
-              <label htmlFor="heldCredit">보유 크레딧</label>
+              <div className="credit-held-label">
+                <label htmlFor="heldCredit">보유 크레딧</label>
+                <span className="credit-held-hint">체감 비용 할인 제외</span>
+              </div>
               <div className="input-wrap">
                 <input
                   id="heldCredit"

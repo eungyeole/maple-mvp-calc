@@ -391,16 +391,21 @@ export function computeDerived(args: CalcArgs): Derived {
   }
 
   // Maple Credit 5% + Hyundai Card bonus + existing held points -> optimal credit shop spending
+  // Held points are usable for the optimal purchase plan, but only newly earned points reduce the net cost.
   const purchaseCreditPts = Math.round(spendTarget * 0.05);
   const heldCreditPts = Math.max(0, Math.round(heldCredit));
-  const totalCreditPts = purchaseCreditPts + cardBonusCredit + heldCreditPts;
+  const earnedCreditPts = purchaseCreditPts + cardBonusCredit;
+  const totalCreditPts = earnedCreditPts + heldCreditPts;
   const creditOpt = optimizeCreditSpend(totalCreditPts, creditItems);
+  const earnedOpt = optimizeCreditSpend(earnedCreditPts, creditItems);
   const cQty = creditOpt.totalQty;
   const spentCreditPts = creditOpt.spentPoints;
   const cRemPts = totalCreditPts - spentCreditPts;
   const cNetEok = creditOpt.totalPriceEok * feeMul;
   const cRawWon = Math.round(cNetEok * mesoPrice);
-  const creditVal = includeCreditRecovery ? cRawWon : 0;
+  const earnedNetEok = earnedOpt.totalPriceEok * feeMul;
+  const earnedRawWon = Math.round(earnedNetEok * mesoPrice);
+  const creditVal = includeCreditRecovery ? earnedRawWon : 0;
   const cUnitWon = spentCreditPts > 0 ? cRawWon / spentCreditPts : 0;
   const creditCounts = creditOpt.counts;
   const creditPicks: CreditPick[] = creditItems
@@ -593,7 +598,7 @@ export function computeDerived(args: CalcArgs): Derived {
     sumRecovery: minusValue(recoveryVal),
     sumCreditVal: minusValue(creditVal),
     sumMesoNetText: totalNetEok.toFixed(2) + "억",
-    sumCreditPtsText: comma(totalCreditPts) + "P",
+    sumCreditPtsText: comma(earnedCreditPts) + "P",
     sumNetFinal: won(netFinal),
     sumBadge,
 

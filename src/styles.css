@@ -1586,3 +1586,15 @@
     right: 8px;
     font-size: 10px;
   }
+
+  .credit-held-label {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .credit-held-hint {
+    font-size: 10px;
+    color: var(--faint);
+    white-space: nowrap;
+  }
