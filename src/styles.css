@@ -1510,7 +1510,21 @@
     cursor: not-allowed;
   }
 
-  .credit-cell-input .input-wrap input.fixed-input {
+  .credit-fixed-cost {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 34px;
+    padding: 5px 8px 5px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .credit-fixed-unit {
+    font-size: 10px;
     color: var(--quiet);
-    cursor: default;
+  }
+  .credit-item-row.off .credit-fixed-cost {
+    opacity: 0.45;
   }

@@ -462,24 +462,29 @@ export function RecoveryTab({
                       )}
                     </div>
                     <div className="credit-cell-input credit-cell-cost">
-                      <div className="input-wrap">
-                        <input
-                          id={costId}
-                          type="number"
-                          inputMode="numeric"
-                          min="1"
-                          step="100"
-                          className={`in-card${item.custom ? "" : " fixed-input"}`}
-                          aria-label={`${displayName} 크레딧 가격`}
-                          aria-readonly={!item.custom}
-                          placeholder={preset ? String(preset.cost) : "가격"}
-                          value={item.cost}
-                          disabled={!item.enabled}
-                          readOnly={!item.custom}
-                          onChange={(e) => onCreditItemChange(idx, "cost", e.target.value)}
-                        />
-                        <span className="suffix">P</span>
-                      </div>
+                      {item.custom ? (
+                        <div className="input-wrap">
+                          <input
+                            id={costId}
+                            type="number"
+                            inputMode="numeric"
+                            min="1"
+                            step="100"
+                            className="in-card"
+                            aria-label={`${displayName} 크레딧 가격`}
+                            placeholder="가격"
+                            value={item.cost}
+                            disabled={!item.enabled}
+                            onChange={(e) => onCreditItemChange(idx, "cost", e.target.value)}
+                          />
+                          <span className="suffix">P</span>
+                        </div>
+                      ) : (
+                        <div className="credit-fixed-cost" aria-label={`${displayName} 크레딧 가격`}>
+                          <span>{comma(num(item.cost))}</span>
+                          <span className="credit-fixed-unit">P</span>
+                        </div>
+                      )}
                     </div>
                     <div className="credit-cell-input credit-cell-price">
                       <div className="input-wrap">
