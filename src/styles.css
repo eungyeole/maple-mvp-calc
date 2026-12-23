@@ -1559,12 +1559,9 @@
   .credit-held-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 9px;
-    padding: 7px 8px 7px 11px;
-    border-radius: 10px;
-    background: var(--card);
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    margin-bottom: 8px;
   }
   .credit-held-row label {
     font-size: 11.5px;
@@ -1573,16 +1570,14 @@
     white-space: nowrap;
   }
   .credit-held-row .input-wrap {
-    flex: 0 0 112px;
-    width: 112px;
-    max-width: 58%;
+    flex: 0 0 100px;
+    width: 100px;
   }
   .credit-held-row .input-wrap input.in-card {
     width: 100%;
     min-height: 32px;
     padding: 4px 20px 4px 8px;
-    border-radius: 7px;
-    background: var(--fill);
+    border-radius: 8px;
     font-size: 12px;
     font-weight: 700;
     text-align: right;
@@ -1593,14 +1588,3 @@
     font-size: 10px;
   }
 
-  .credit-held-label {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-  }
-  .credit-held-hint {
-    font-size: 10px;
-    color: var(--quiet);
-    white-space: nowrap;
-  }
