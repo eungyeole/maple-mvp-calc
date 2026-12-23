@@ -9,6 +9,7 @@ export interface Item {
   qty: number | string;
   enabled: boolean;
   locked: boolean;
+  preset: boolean;
   weight: number | string;
 }
 

@@ -1,4 +1,4 @@
-import { CREDIT_PRESETS, DEFAULTS, DEFAULT_ITEMS, PREFIX } from "./constants";
+import { CREDIT_PRESETS, DEFAULTS, DEFAULT_ITEMS, MVP_ITEM_PRESETS, PREFIX } from "./constants";
 import { num } from "./format";
 import { normalizeEnabledWeights } from "./mix";
 import type { CreditItem, FormState, Item, PersistValue } from "../types";
@@ -47,13 +47,19 @@ export function normalizeItem(it: Partial<Item>): Item {
   const hasEnabled = typeof it.enabled === "boolean";
   const hasWeight = Number.isFinite(Number(it.weight)) && Number(it.weight) >= 0;
   const defaultW = cash > 0 ? Math.max(10, Math.min(100, Math.round((cash * qty) / 10000))) : 50;
+  const name = String(it.name || "새 캐시템");
+  const preset =
+    typeof it.preset === "boolean"
+      ? it.preset
+      : MVP_ITEM_PRESETS.some((p) => p.name === name);
   return {
-    name: String(it.name || "새 캐시템"),
+    name,
     cash,
     priceEok,
     qty,
     enabled: hasEnabled ? (it.enabled as boolean) : true,
     locked: typeof it.locked === "boolean" ? it.locked : false,
+    preset,
     weight: hasWeight ? Number(it.weight) : defaultW,
   };
 }
@@ -191,6 +197,7 @@ export function saveItems(arr: Item[]): void {
       qty: num(it.qty) || 1,
       enabled: !!it.enabled,
       locked: !!it.locked,
+      preset: !!it.preset,
       weight: num(it.weight),
     }));
     localStorage.setItem(PREFIX + "items_json", JSON.stringify(serialized));

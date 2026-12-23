@@ -191,6 +191,7 @@ export default function App() {
         priceEok: preset.priceEok,
         enabled: items.length === 0,
         locked: false,
+        preset: true,
         weight: 50,
       },
     ];
@@ -208,6 +209,7 @@ export default function App() {
         priceEok: 0.5,
         enabled: items.length === 0,
         locked: false,
+        preset: false,
         weight: 50,
       },
     ];
@@ -238,6 +240,10 @@ export default function App() {
       commitItems(redistributeItemWeight(items, idx, num(value)));
       return;
     }
+    const target = items[idx];
+    if (!target) return;
+    // Preset items keep their fixed name and per-unit cash; only sale price is editable.
+    if (target.preset && (field === "name" || field === "cash")) return;
     const next = items.map((it, i) => (i === idx ? { ...it, [field]: value } : it));
     commitItems(next);
   };

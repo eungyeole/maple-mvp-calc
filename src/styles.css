@@ -1528,3 +1528,28 @@
   .credit-item-row.off .credit-fixed-cost {
     opacity: 0.45;
   }
+
+  .item-preset-name {
+    min-width: 0;
+    flex: 1;
+    padding: 2px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .item-fixed-value {
+    width: 100%;
+    min-height: 38px;
+    padding: 7px 34px 7px 10px;
+    border-radius: var(--radius-part);
+    background: var(--card);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+  }

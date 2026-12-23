@@ -265,15 +265,21 @@ export function RecoveryTab({
                         onChange={(e) => onToggleEnabled(idx, e.target.checked)}
                       />
                       <ItemVisual name={item.name} />
-                      <input
-                        className="item-name-input"
-                        type="text"
-                        data-idx={idx}
-                        data-f="name"
-                        value={item.name}
-                        placeholder="아이템 이름"
-                        onChange={(e) => onItemChange(idx, "name", e.target.value)}
-                      />
+                      {item.preset ? (
+                        <span className="item-preset-name" title={item.name}>
+                          {item.name}
+                        </span>
+                      ) : (
+                        <input
+                          className="item-name-input"
+                          type="text"
+                          data-idx={idx}
+                          data-f="name"
+                          value={item.name}
+                          placeholder="아이템 이름"
+                          onChange={(e) => onItemChange(idx, "name", e.target.value)}
+                        />
+                      )}
                     </div>
                     <span className={`rec-badge ${readout.recCls}`} data-rec-badge>
                       {readout.rec.toFixed(1)}%
@@ -291,15 +297,19 @@ export function RecoveryTab({
                     <div className="field-sm">
                       <label>개당 캐시</label>
                       <div className="input-wrap">
-                        <input
-                          className="in-card"
-                          type="number"
-                          inputMode="numeric"
-                          data-idx={idx}
-                          data-f="cash"
-                          value={String(item.cash)}
-                          onChange={(e) => onItemChange(idx, "cash", e.target.value)}
-                        />
+                        {item.preset ? (
+                          <div className="item-fixed-value">{comma(num(item.cash))}</div>
+                        ) : (
+                          <input
+                            className="in-card"
+                            type="number"
+                            inputMode="numeric"
+                            data-idx={idx}
+                            data-f="cash"
+                            value={String(item.cash)}
+                            onChange={(e) => onItemChange(idx, "cash", e.target.value)}
+                          />
+                        )}
                         <span className="suffix">원</span>
                       </div>
                     </div>
